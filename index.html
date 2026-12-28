@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duna: atravesse Arrakis</title>
+<meta name="description" content="Uma travessia interativa por Arrakis, inspirada nos filmes Duna, de Denis Villeneuve. Pouse no planeta, descubra a especiaria, compare o livro com os filmes e chame o verme.">
+<meta name="theme-color" content="#1a1110">
+<link rel="canonical" href="https://pedrojj-01.github.io/duna/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://pedrojj-01.github.io/duna/">
+<meta property="og:title" content="Duna: atravesse Arrakis">
+<meta property="og:description" content="Pouse no planeta, descubra a especiaria, compare o livro com os filmes e chame o verme.">
+<meta property="og:image" content="https://pedrojj-01.github.io/duna/apresentacao/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O título Duna feito de grãos de areia, sobre o planeta Arrakis">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1110'/%3E%3Cpath d='M6 45c12-2 17-20 27-20 9 0 12 15 25 20z' fill='%23e8a25c'/%3E%3Ccircle cx='46' cy='17' r='6' fill='%23f3e6d2'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/readex-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="historia.css">
+</head>
+<body class="preso" data-tom="claro">
+<a class="pular" href="#arrakis">Ir direto para o deserto</a>
+<div class="fundo" aria-hidden="true"></div>
+<canvas id="tela" aria-hidden="true"></canvas>
+
+<header class="topo">
+  <a class="marca" href="#pouso">Duna</a>
+  <button class="som" id="som" type="button" aria-pressed="true"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10h3l2.4-6 4 13 3.6-15 3.6 14 2.8-9 1.8 3H27"/></svg><span>Som ligado</span></button>
+</header>
+
+<main>
+  <section id="pouso" class="pouso" aria-label="Pouso">
+    <h1 class="titulo">Duna</h1>
+    <div class="pouso-base">
+      <p>Arrakis, visto de cima. Nenhum mar, nenhuma nuvem, e a coisa mais valiosa do Império enterrada na areia.</p>
+      <button class="segure" id="segure" type="button"><i aria-hidden="true"></i><span>Segure para pousar</span></button>
+    </div>
+  </section>
+
+  <section id="arrakis" class="trecho" data-foto="aurora" data-tom="claro">
+    <div class="fala fala-larga">
+      <h2 class="estica">Arrakis</h2>
+      <p>Você chegou como Paul Atreides: de um planeta de chuva para um lugar onde ninguém desperdiça uma lágrima. Role para caminhar.</p>
+    </div>
+  </section>
+  <section class="trecho" data-foto="crista" data-tom="claro" data-topo="escuro">
+    <div class="fala">
+      <h2>Ande sem ritmo</h2>
+      <p>A areia transmite tudo. Passo igual, no mesmo compasso, soa como comida para quem vive lá embaixo. Role aos trancos, pare, volte a andar. O traço no rodapé mostra o que ele escuta.</p>
+    </div>
+  </section>
+  <section class="trecho" data-foto="vento" data-tom="claro" data-topo="escuro">
+    <div class="fala fala-direita">
+      <h2>Beba o próprio suor</h2>
+      <p>O trajestilador recolhe suor, respiração e lágrimas e devolve água por um tubo. Bem ajustado, perde menos que um gole por dia. Mal ajustado, você não vê a noite.</p>
+    </div>
+  </section>
+  <section class="trecho" data-foto="branco" data-tom="escuro">
+    <div class="fala fala-direita fala-baixa">
+      <h2>Fremen</h2>
+      <p>O Império jura que quase ninguém mora aqui. Chani e Stilgar moram, com um povo inteiro escondido na rocha. São eles que sabem cruzar a areia sem acordar nada.</p>
+    </div>
+  </section>
+
+  <section id="especiaria" class="palco-alto especiaria" data-foto="grao" data-tom="claro">
+    <div class="palco">
+      <div class="esp-antes"><h2>Passe a mão na areia</h2></div>
+      <div class="esp-depois" aria-live="polite">
+        <h2>Especiaria</h2>
+        <p>Ela alonga a vida, abre a mente e deixa os navegadores da Guilda enxergar o caminho entre as estrelas. Só existe em Arrakis. Quem respira por tempo demais fica com os olhos azuis, sem branco nenhum. Os seus já começaram.</p>
+      </div>
+      <button class="cavar" id="cavar" type="button">Descobrir sem arrastar</button>
+    </div>
+  </section>
+
+  <section id="mundos" class="palco-alto mundos" data-tom="claro">
+    <div class="palco">
+      <h2 class="mundos-titulo">Quatro casas para a mesma guerra</h2>
+      <div class="mundos-textos">
+        <article id="m-caladan" role="tabpanel" aria-labelledby="t-caladan"><h3>Casa Atreides</h3><p>Mar, chuva e lealdade. O duque Leto aceita trocar este mundo pelo deserto sabendo que é uma armadilha.</p><small>A foto é de Stadlandet, na Noruega, onde Caladan foi filmado.</small></article>
+        <article id="m-arrakis" role="tabpanel" aria-labelledby="t-arrakis"><h3>Povo Fremen</h3><p>Guardam água por gerações para um dia ver o deserto verde. Paul chega como estrangeiro e vira Muad'Dib.</p><small>A foto é do deserto de Wadi Rum, na Jordânia, uma das locações de Arrakis.</small></article>
+        <article id="m-giedi" role="tabpanel" aria-labelledby="t-giedi"><h3>Casa Harkonnen</h3><p>Sob um sol negro não existe cor. O Barão quer a especiaria de volta e manda Feyd-Rautha buscar.</p><small>A foto é de um estádio de concreto, só pelo clima. No filme, estas cenas foram gravadas em infravermelho.</small></article>
+        <article id="m-kaitain" role="tabpanel" aria-labelledby="t-kaitain"><h3>Casa Corrino</h3><p>Shaddam IV move as outras casas como peças. A princesa Irulan anota tudo, inclusive o que o pai não admite.</p><small>A foto é do Túmulo Brion, na Itália, cenário do Imperador na Parte Dois.</small></article>
+      </div>
+      <div class="mundos-lista" role="tablist" aria-label="Mundos">
+        <button role="tab" id="t-caladan" aria-controls="m-caladan" data-foto="caladan" type="button">Caladan</button>
+        <button role="tab" id="t-arrakis" aria-controls="m-arrakis" data-foto="arrakis" type="button">Arrakis</button>
+        <button role="tab" id="t-giedi" aria-controls="m-giedi" data-foto="giedi" type="button">Giedi Prime</button>
+        <button role="tab" id="t-kaitain" aria-controls="m-kaitain" data-foto="kaitain" type="button">Kaitain</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="historia" class="historia" data-motor="pagina" data-tom="claro" data-topo="partido">
+    <div class="hist-fundo" aria-hidden="true"></div>
+    <div class="lados" role="group" aria-label="Qual versão ler"><button type="button" data-lado="livro">Livro</button><button type="button" data-lado="filme">Filme</button></div>
+    <div class="hist-abre">
+      <div id="hist-mural"></div>
+      <h2 class="hist-titulo abre">A história</h2>
+      <div class="duas">
+        <div class="do-livro" data-vento><h3 class="so-leitor">No livro</h3><p>Frank Herbert publicou Duna em 1965. O livro entra na cabeça de todo mundo: você lê o que cada um pensa enquanto mente para os outros.</p><p>Daqui para baixo está o enredo inteiro, com o fim.</p></div>
+        <div class="do-filme" data-vento><h3 class="so-leitor">No filme</h3><p>Denis Villeneuve dividiu o livro em dois filmes, de 2021 e 2024. Quase ninguém diz o que pensa: a história passa pelo olhar, pelo som e pelo tamanho das coisas.</p><p>Daqui para baixo está o enredo inteiro, até o fim da Parte Dois.</p></div>
+      </div>
+    </div>
+    <div id="hist-cenas"></div>
+    <h2 class="hist-pessoas-abre">O que acontece com cada um</h2>
+    <div id="hist-pessoas"></div>
+    <article class="cena"><h3 class="abre">Depois</h3><div id="hist-depois"></div></article>
+    <div id="hist-filho"></div>
+  </section>
+
+  <section id="verme" class="palco-alto verme" data-tom="claro" data-topo="escuro">
+    <div class="palco">
+      <div class="verme-texto">
+        <h2>Agora, faça ritmo</h2>
+        <p id="verme-dica">Este é o martelador. Bata oito vezes no mesmo compasso, com o botão ou a barra de espaço, e o verme vem.</p>
+      </div>
+      <button class="bater" id="bater" type="button"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><span>Bater</span></button>
+    </div>
+  </section>
+
+  <section id="noite" class="noite" data-foto="noite" data-tom="claro">
+    <div class="noite-abre">
+      <h2>Você ainda está aqui</h2>
+      <p>Shai-Hulud passou e o deserto deixou você ficar. Para os Fremen, o verme não é um bicho. É sagrado.</p>
+      <button class="de-novo" id="de-novo" type="button">Atravessar outra vez</button>
+    </div>
+    <div class="fim">
+      <div class="fim-filmes">
+        <h3>Os filmes</h3>
+        <p><strong>Duna</strong> (2021), <strong>Duna: Parte Dois</strong> (2024) e <strong>Duna: Parte Três</strong> (2026), dirigidos por Denis Villeneuve a partir dos livros de Frank Herbert, com música de Hans Zimmer.</p>
+      </div>
+      <div class="fim-lugares">
+        <h3>Onde Arrakis existe</h3>
+        <ul>
+          <li><b>Wadi Rum</b><span>Jordânia. Rocha e vales de Arrakis.</span></li>
+          <li><b>Liwa</b><span>Abu Dhabi. As dunas altas, borda do Rub' al-Khali.</span></li>
+          <li><b>Stadlandet</b><span>Noruega. As falésias de Caladan.</span></li>
+          <li><b>Túmulo Brion</b><span>Itália. O jardim do Imperador.</span></li>
+        </ul>
+      </div>
+      <details class="fim-creditos">
+        <summary>Créditos das imagens</summary>
+        <p>As fotos foram recortadas e tiveram a cor alterada para este site.</p>
+        <ul id="creditos"></ul>
+        <p id="credito-arte">As nove imagens da história pertencem aos seus autores e aparecem inteiras: foram só ampliadas e limpas das marcas de compressão e dos vincos do papel. A da nave, a de Paul no verme e a do discurso são atribuídas a John Schoenherr. A autoria das nove ainda precisa ser confirmada.</p>
+      </details>
+      <p class="fim-nota">Projeto de fã, sem ligação com a Legendary, a Warner Bros. ou os herdeiros de Frank Herbert. Nenhum som dos filmes foi usado. Site de Pedro Jorge.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p class="aviso" id="aviso" role="status"></p>
+  <canvas id="traco" aria-hidden="true"></canvas>
+  <nav aria-label="Trechos da travessia">
+    <a href="#arrakis">Arrakis</a><a href="#especiaria">Especiaria</a><a href="#mundos">Mundos</a><a href="#historia">História</a><a href="#verme">Verme</a><a href="#noite">Noite</a>
+  </nav>
+</footer>
+
+<dialog class="lupa" id="lupa" aria-label="Imagem ampliada" data-lenis-prevent><button class="lupa-fecha" type="button">Fechar</button><div class="lupa-janela"><img alt=""></div></dialog>
+
+<noscript><style>.preso{overflow:auto!important}.titulo{position:static!important;clip-path:none!important;width:auto!important;height:auto!important}</style></noscript>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>

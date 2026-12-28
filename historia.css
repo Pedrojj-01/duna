@@ -1,0 +1,124 @@
+/* A história: a tela partida ao meio. Areia é o livro, noite é o filme. */
+@property --corte{syntax:"<percentage>";inherits:true;initial-value:50%}
+
+.historia{
+  --papel:#dcb384; --escura:#21120c; --corte:50%;
+  --meio:clamp(26px,3.8vw,92px); --barra:calc(2*clamp(16px,2.4vw,40px) + 44px);
+  --partida:linear-gradient(90deg,var(--umbra) var(--corte),var(--osso) var(--corte));
+  position:relative;overflow:clip;padding-bottom:calc(var(--rodape) + clamp(80px,15svh,180px));transition:--corte .7s cubic-bezier(.3,.8,.2,1),opacity .4s;
+}
+.cobrindo .historia{opacity:0}
+.hist-fundo{position:sticky;top:0;height:100lvh;margin-bottom:-100lvh;background:linear-gradient(#dcb384db,#dcb384db),url(imagens/grao-p.webp) center/cover}
+.hist-fundo::after{content:"";position:absolute;inset:0;background:var(--escura);clip-path:inset(0 0 0 var(--corte))}
+.historia>*:not(.hist-fundo){position:relative}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* de que lado estou */
+.historia .lados{position:sticky;top:0;z-index:4;height:var(--barra);display:grid;grid-template-columns:1fr 1fr;align-items:center;pointer-events:none;font:560 clamp(1.3rem,1.9vw,2.8rem)/1 Anybody,sans-serif}
+.lados::before{content:"";position:absolute;inset:0 0 -28px;background:linear-gradient(90deg,var(--papel) var(--corte),var(--escura) var(--corte));-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
+.lados button{position:relative;padding:.3em var(--meio);font-stretch:100%;transition:font-stretch .6s cubic-bezier(.2,.75,.2,1),font-weight .6s,opacity .4s}
+.lados button:first-of-type{justify-self:end;color:var(--umbra)}
+.lados button:last-of-type{justify-self:start;color:var(--osso)}
+[data-olha=livro] .lados button[data-lado=livro],[data-olha=filme] .lados button[data-lado=filme]{font-stretch:150%;font-weight:700}
+[data-olha=livro] .lados button[data-lado=filme],[data-olha=filme] .lados button[data-lado=livro]{font-stretch:62%;font-weight:420}
+body[data-topo=partido] .topo .marca{color:var(--umbra)}
+body[data-topo=partido] .topo .som{color:var(--osso)}
+.na-historia .rodape{background:var(--umbra)}
+
+/* títulos atravessados pela divisa */
+.historia h2,.abre,.pessoa button{background:var(--partida);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.abre{font-family:Anybody,"Arial Black",sans-serif;font-weight:640;line-height:1.04;letter-spacing:-.012em;white-space:nowrap;font-stretch:var(--l,120%);font-size:clamp(2.6rem,7.4vw,12rem);padding:.04em var(--m) .1em}
+.hist-titulo.abre{font-size:clamp(3rem,10.4vw,17rem)}
+
+/* imagens inteiras, sem corte e sem filtro */
+.pintura{--livre:calc(100svh - var(--barra) - var(--rodape) - 56px);width:min(100% - 2*var(--m),calc(var(--livre)*var(--r)));margin:0 auto}
+.pintura button{display:block;width:100%;padding:0;cursor:zoom-in;line-height:0}
+.pintura img{width:100%;height:auto;display:block}
+[data-vento]{--a:calc(var(--e,1)*150% - 50%);-webkit-mask-image:linear-gradient(97deg,#000 var(--a),transparent calc(var(--a) + 50%));mask-image:linear-gradient(97deg,#000 var(--a),transparent calc(var(--a) + 50%))}
+/* a caminhada aparece de baixo para cima, no sentido das pegadas */
+.sobe[data-vento]{--a:calc(var(--e,1)*125% - 25%);-webkit-mask-image:linear-gradient(0deg,#000 var(--a),transparent calc(var(--a) + 25%));mask-image:linear-gradient(0deg,#000 var(--a),transparent calc(var(--a) + 25%))}
+
+.hist-abre{padding-top:clamp(8px,2svh,28px)}
+.hist-abre .pintura{width:min(100% - 2*var(--m),calc(58svh*var(--r)))}
+.hist-abre .abre{margin-top:clamp(24px,4svh,60px)}
+.duas{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(20px,3.4svh,48px)}
+.duas>div{display:grid;gap:.95em;align-content:start}
+.duas p{max-width:30em;font-weight:400}
+.do-livro{color:var(--umbra);padding:0 var(--meio) 0 var(--m);justify-items:end}
+.do-livro>:not(.so-leitor){width:min(100%,30em)}
+.do-filme{color:var(--osso);padding:0 var(--m) 0 var(--meio);justify-items:start}
+.cena{margin-top:clamp(110px,21svh,250px)}
+.cena .pintura+.abre{margin-top:clamp(34px,6svh,84px)}
+
+/* imagem em pé: livro, imagem na divisa, filme */
+@media (min-width:1200px){
+  .triptico{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+  .triptico .pintura{grid-area:2/2;width:min(36vw,calc(var(--livre)*var(--r)));margin:0}
+  .cena.triptico .abre{grid-area:1/1/2/-1;margin:0 0 clamp(22px,4svh,56px)}
+  .triptico .duas{display:contents}
+  .triptico .do-livro{grid-area:2/1}
+  .triptico .do-filme{grid-area:2/3}
+}
+
+/* quem é quem */
+.hist-pessoas-abre{margin-top:clamp(130px,25svh,290px)}
+.historia .hist-pessoas-abre{font-size:clamp(2rem,4.5vw,7.4rem);font-stretch:112%;padding:.04em var(--m) .12em;line-height:1}
+#hist-pessoas{margin-top:clamp(34px,6svh,80px)}
+.pessoa h4{font:inherit}
+.pessoa button{display:block;width:100%;padding:.17em var(--m) .2em;font:380 clamp(1.9rem,3.5vw,5.6rem)/1.05 Anybody,sans-serif;font-stretch:56%;transition:font-stretch .7s cubic-bezier(.2,.75,.2,1),font-weight .7s cubic-bezier(.2,.75,.2,1)}
+.pessoa button:hover{font-stretch:78%}
+.pessoa.aberta button{font-stretch:128%;font-weight:660}
+.pessoa button:focus-visible{outline-offset:-4px}
+.pessoa-texto{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s cubic-bezier(.2,.75,.2,1),opacity .4s}
+.pessoa-texto>div{overflow:hidden;min-height:0}
+.aberta .pessoa-texto{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .6s cubic-bezier(.2,.75,.2,1),opacity .6s .15s}
+.pessoa .duas{margin:0;padding:clamp(8px,1.2svh,16px) 0 clamp(26px,4.4svh,58px)}
+
+/* depois: só conta quando pedem */
+.contar{justify-self:start;font-weight:500;border-radius:99px;padding:.8em 1.7em .85em;transition:background .3s,color .3s}
+.do-livro .contar{width:auto;justify-self:start;margin-left:max(0px,calc(100% - 30em));background:var(--umbra);color:var(--osso)}
+.do-livro .contar:hover{background:#000}
+.do-filme .contar{background:var(--osso);color:var(--umbra)}
+.do-filme .contar:hover{background:#fff}
+.contado{display:grid;gap:.95em;outline:0;animation:descobre 1.1s cubic-bezier(.3,.6,.3,1) both}
+.contado[hidden]{display:none}
+@keyframes descobre{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* a imagem de perto */
+.lupa{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#140b07;color:var(--osso)}
+.lupa::backdrop{background:#140b07}
+.lupa-janela{width:100%;height:100%;overflow:auto;display:grid;place-items:center;overscroll-behavior:contain;scrollbar-width:none}
+.lupa-janela img{display:block;width:min(100vw,calc(100dvh*var(--r,1)));height:auto;cursor:zoom-in}
+.lupa.perto .lupa-janela{place-items:start}
+.lupa.perto img{width:max(min(170vw,calc(250dvh*var(--r,1))),calc(150dvh*var(--r,1)));max-width:none;cursor:grab}
+.lupa-fecha{position:absolute;z-index:1;top:clamp(14px,2vw,34px);right:clamp(14px,2vw,34px);border-radius:99px;padding:.6em 1.3em .65em;font-weight:500;background:var(--osso);color:var(--umbra)}
+
+@media (max-width:760px){
+  .historia{--corte:100%;--barra:118px}
+  .historia[data-lado=filme]{--corte:0%}
+  .historia .lados{display:flex;align-items:flex-end;gap:18px;padding:0 var(--m) 4px;pointer-events:none;font-size:2.05rem}
+  .historia .lados button{pointer-events:auto;padding:.18em 0;color:var(--umbra);font-stretch:58%;font-weight:420;opacity:.72}
+  .historia[data-lado=filme] .lados button{color:var(--osso)}
+  .historia .lados button[aria-pressed=true]{font-stretch:135%;font-weight:700;opacity:1}
+  body[data-topo=partido][data-lado=livro] .topo>*{color:var(--umbra)}
+  body[data-topo=partido][data-lado=filme] .topo>*{color:var(--osso)}
+  .historia h2,.abre,.pessoa button{text-align:left}
+  .abre{font-size:11.6vw}
+  .hist-titulo.abre{font-size:16.5vw}
+  .pintura,.hist-abre .pintura{width:min(100% - 2*var(--m),calc(var(--livre)*var(--r)))}
+  .duas{grid-template-columns:1fr}
+  .do-livro,.do-filme{padding:0 var(--m);justify-items:start}
+  .do-livro .contar{margin-left:0}
+  .historia[data-lado=livro] .do-filme,.historia[data-lado=filme] .do-livro{display:none}
+  .historia .hist-pessoas-abre{font-size:9.4vw;font-stretch:92%}
+  .pessoa button{font-size:2.25rem}
+  .pessoa.aberta button{font-stretch:96%}
+  .lupa.perto img{width:max(260vw,calc(120dvh*var(--r,1)))}
+}
+@media (max-height:560px) and (min-width:600px){
+  .historia{--barra:80px}
+  .lados::before{inset:0 0 -10px}
+  .pintura{--livre:calc(100svh - var(--barra) - var(--rodape) - 20px)}
+  .hist-abre .pintura{width:min(100% - 2*var(--m),calc(var(--livre)*var(--r)))}
+}
+@media (prefers-reduced-motion:reduce){[data-vento],.sobe[data-vento]{-webkit-mask-image:none;mask-image:none}}
